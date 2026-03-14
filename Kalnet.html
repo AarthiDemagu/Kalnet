@@ -1,0 +1,51 @@
+import { useState, useCallback } from "react";
+import { Link } from "react-router-dom";
+import { getStreak } from "@/lib/streakLogic";
+import StreakCard from "@/components/StreakCard";
+import StudyButton from "@/components/StudyButton";
+import { History } from "lucide-react";
+
+const Index = () => {
+  const [streakData, setStreakData] = useState(getStreak);
+
+  const refresh = useCallback(() => {
+    setStreakData(getStreak());
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto max-w-2xl px-4 py-12">
+        <div className="mb-10 text-center">
+          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            🔥 Daily Learning Streak
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            Stay consistent. Mark your study days and build your streak.
+          </p>
+        </div>
+
+        <StreakCard
+          currentStreak={streakData.currentStreak}
+          totalDaysStudied={streakData.totalDaysStudied}
+          lastStudyDate={streakData.lastStudyDate}
+        />
+
+        <div className="mt-8 flex justify-center">
+          <StudyButton onMarked={refresh} />
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            to="/history"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            <History className="h-4 w-4" />
+            View Study History
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Index;
